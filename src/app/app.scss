@@ -19,8 +19,7 @@
   min-height: 4.75rem;
   padding: 0.75rem clamp(1rem, 2vw, 2rem);
   border-bottom: 1px solid rgba(245, 233, 225, 0.1);
-  background: rgba(18, 14, 17, 0.82);
-  backdrop-filter: blur(18px);
+  background: #171216;
 }
 
 .brand {
@@ -37,7 +36,7 @@
   inline-size: 3rem;
   block-size: 3rem;
   color: #3b82f6;
-  font-family: "Arial Black", "Segoe UI", sans-serif;
+  font-family: 'Arial Black', 'Segoe UI', sans-serif;
   font-weight: 900;
   font-size: 1.3rem;
   letter-spacing: 0.02em;
@@ -48,16 +47,25 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  .name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #3b82f6;
+  }
 }
 
 .brand-copy strong {
-  font-size: 1rem;
-  letter-spacing: 0.03em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .brand-copy span {
   color: rgba(248, 240, 236, 0.72);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .toolbar-spacer {

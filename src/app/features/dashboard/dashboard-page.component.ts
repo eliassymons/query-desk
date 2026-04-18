@@ -3,6 +3,7 @@ import { DatePipe, NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
@@ -19,6 +20,7 @@ import { QUERY_STATUS_OPTIONS, QuerySort, QueryStatus, getStatusLabel } from '..
     RouterLink,
     MatButtonModule,
     MatCardModule,
+    MatChipsModule,
     MatFormFieldModule,
     MatInputModule,
     MatMenuModule,
@@ -34,23 +36,58 @@ export class DashboardPageComponent {
   protected readonly stats = this.store.stats;
   protected readonly filters = this.store.filters;
   protected readonly statusOptions = QUERY_STATUS_OPTIONS;
-  protected readonly displayedColumns = ['agentName', 'projectTitle', 'status', 'dateSent', 'updatedAt', 'actions'];
+  protected readonly displayedColumns = ['agentName', 'agency', 'status', 'dateSent', 'updatedAt', 'actions'];
   protected readonly sortOptions: Array<{ value: QuerySort; label: string }> = [
     { value: 'updated-desc', label: 'Recently updated' },
     { value: 'agent-asc', label: 'Agent name' },
     { value: 'date-sent-desc', label: 'Date sent' },
     { value: 'status', label: 'Status' }
   ];
-  protected readonly summaryCards = computed(() => [
-    { label: 'Total Queries', value: this.stats().total, tone: 'warm' },
-    { label: 'Active', value: this.stats().active, tone: 'cool' },
-    { label: 'Requests', value: this.stats().requests, tone: 'success' },
-    { label: 'Rejections', value: this.stats().rejections, tone: 'danger' },
-    { label: 'Offers', value: this.stats().offers, tone: 'accent' }
-  ]);
+  protected readonly summaryCards = computed(() => {
+    const stats = this.stats();
+    return [
+      {
+        label: 'Total Queries',
+        value: stats.total,
+        tone: 'warm',
+        note: `${stats.active} still in motion`
+      },
+      {
+        label: 'Active',
+        value: stats.active,
+        tone: 'cool',
+        note: stats.total ? `${Math.round((stats.active / stats.total) * 100)}% of list` : 'No activity yet'
+      },
+      {
+        label: 'Requests',
+        value: stats.requests,
+        tone: 'success',
+        note: stats.requests ? 'Material requested' : 'No requests yet'
+      },
+      {
+        label: 'Rejections',
+        value: stats.rejections,
+        tone: 'danger',
+        note: stats.rejections ? 'Closed responses logged' : 'No passes recorded'
+      },
+      {
+        label: 'Offers',
+        value: stats.offers,
+        tone: 'accent',
+        note: stats.offers ? 'Momentum worth celebrating' : 'Offer-ready pipeline'
+      }
+    ];
+  });
   protected readonly statusCounts = this.store.statusCounts;
-  protected readonly recentActivity = this.store.recentActivity;
   protected readonly visibleEntries = this.store.visibleEntries;
+  protected readonly dominantStatus = computed(() => {
+    const counts = this.statusCounts();
+    const ranked = QUERY_STATUS_OPTIONS
+      .map((status) => ({ ...status, count: counts[status.value] }))
+      .sort((left, right) => right.count - left.count);
+
+    return ranked[0];
+  });
 
   protected trackCard(_index: number, card: { label: string }): string {
     return card.label;
@@ -66,5 +103,14 @@ export class DashboardPageComponent {
 
   protected statusLabel(status: QueryStatus): string {
     return getStatusLabel(status);
+  }
+
+  protected statusShare(status: QueryStatus): number {
+    const total = this.stats().total;
+    if (!total) {
+      return 0;
+    }
+
+    return Math.round((this.statusCounts()[status] / total) * 100);
   }
 }

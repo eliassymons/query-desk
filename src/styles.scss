@@ -74,39 +74,48 @@ select {
 }
 
 .status-chip {
-  border-radius: 999px;
-  padding: 0.35rem 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  --mdc-chip-container-shape-radius: 999px;
+  --mdc-chip-label-text-font: "Inter", "Segoe UI", sans-serif;
+  --mdc-chip-label-text-size: 0.75rem;
+  --mdc-chip-label-text-weight: 700;
+  --mdc-chip-label-text-line-height: 1.15rem;
+  --mdc-chip-label-text-tracking: 0.02em;
+  max-width: 100%;
+  white-space: normal;
+  border: 0;
+}
+
+.status-chip .mdc-evolution-chip__action,
+.status-chip .mdc-evolution-chip__cell,
+.status-chip .mdc-evolution-chip__text-label {
+  color: inherit !important;
 }
 
 .status-chip.to-query {
-  background: rgba(225, 181, 113, 0.18);
-  color: #f1c67d;
+  background-color: rgba(225, 181, 113, 0.18) !important;
+  color: #f1c67d !important;
 }
 
 .status-chip.queried {
-  background: rgba(117, 150, 208, 0.18);
-  color: #a7c1ff;
+  background-color: rgba(117, 150, 208, 0.18) !important;
+  color: #a7c1ff !important;
 }
 
 .status-chip.partial,
 .status-chip.full {
-  background: rgba(78, 164, 129, 0.18);
-  color: #93ddb8;
+  background-color: rgba(78, 164, 129, 0.18) !important;
+  color: #93ddb8 !important;
 }
 
 .status-chip.rejected,
 .status-chip.cnr {
-  background: rgba(182, 96, 104, 0.2);
-  color: #f1a5ad;
+  background-color: rgba(182, 96, 104, 0.2) !important;
+  color: #f1a5ad !important;
 }
 
 .status-chip.offer {
-  background: rgba(210, 138, 90, 0.2);
-  color: #ffc28d;
+  background-color: rgba(210, 138, 90, 0.2) !important;
+  color: #ffc28d !important;
 }
 
 .mat-mdc-snack-bar-container {

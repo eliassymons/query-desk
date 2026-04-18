@@ -1,25 +1,42 @@
 <section class="page-shell">
   <header class="page-header hero">
     <div class="hero-copy">
+      <p class="eyebrow">Writer Workflow</p>
       <img class="hero-logo" src="querydesk-logo.svg" alt="QueryDesk" />
-      <h1>Track queries like a real product, not a spreadsheet.</h1>
+      <h1>All your submissions in one place.</h1>
+      <p class="hero-subcopy">
+        Keep every agent, status update, and submission note in one focused workspace built for the
+        querying season.
+      </p>
+      <div class="hero-actions">
+        <a mat-flat-button routerLink="/agents">Browse agents</a>
+        <a mat-stroked-button routerLink="/agents">Start a new query</a>
+      </div>
     </div>
 
-    <mat-card class="section-card hero-note">
+    <mat-card class="section-card hero-panel">
       <mat-card-content>
-        <p class="eyebrow">Recent Activity</p>
-        @if (recentActivity().length) {
-          <ul class="activity-list">
-            @for (entry of recentActivity(); track entry.id) {
-              <li>
-                <span>{{ entry.agentName }}</span>
-                <small>{{ entry.updatedAt | date: 'MMM d, y' }}</small>
-              </li>
-            }
-          </ul>
-        } @else {
-          <p class="muted">Your latest updates will surface here.</p>
-        }
+        <p class="eyebrow">Desk Snapshot</p>
+        <h2>{{ stats().total }} submissions tracked</h2>
+        <p class="hero-panel-copy">
+          Most of your activity is currently in
+          <strong>{{ dominantStatus().label.toLowerCase() }}</strong>.
+        </p>
+
+        <div class="hero-panel-metrics">
+          <div>
+            <span>Active</span>
+            <strong>{{ stats().active }}</strong>
+          </div>
+          <div>
+            <span>Requests</span>
+            <strong>{{ stats().requests }}</strong>
+          </div>
+          <div>
+            <span>Closed</span>
+            <strong>{{ stats().rejections + stats().offers }}</strong>
+          </div>
+        </div>
       </mat-card-content>
     </mat-card>
   </header>
@@ -28,8 +45,10 @@
     @for (card of summaryCards(); track trackCard($index, card)) {
       <mat-card class="section-card summary-card" [ngClass]="card.tone">
         <mat-card-content>
+          <span class="summary-kicker"></span>
           <p>{{ card.label }}</p>
           <strong>{{ card.value }}</strong>
+          <small>{{ card.note }}</small>
         </mat-card-content>
       </mat-card>
     }
@@ -43,8 +62,6 @@
             <p class="eyebrow">Submission List</p>
             <h2>Query pipeline</h2>
           </div>
-
-          <a mat-flat-button routerLink="/agents">Browse agents</a>
 
           <div class="filters">
             <mat-form-field appearance="outline">
@@ -76,17 +93,16 @@
                 <td mat-cell *matCellDef="let entry">
                   <div class="agent-cell">
                     <strong>{{ entry.agentName }}</strong>
-                    <span>{{ entry.agency || 'Independent / unknown agency' }}</span>
+                    <span>{{ entry.genre || 'Genre not set' }}</span>
                   </div>
                 </td>
               </ng-container>
 
-              <ng-container matColumnDef="projectTitle">
-                <th mat-header-cell *matHeaderCellDef>Project</th>
+              <ng-container matColumnDef="agency">
+                <th mat-header-cell *matHeaderCellDef>Agency</th>
                 <td mat-cell *matCellDef="let entry">
-                  <div class="project-cell">
-                    <strong>{{ entry.projectTitle }}</strong>
-                    <span>{{ entry.genre || 'Genre not set' }}</span>
+                  <div class="agency-cell">
+                    <strong>{{ entry.agency || 'Independent / unknown agency' }}</strong>
                   </div>
                 </td>
               </ng-container>
@@ -94,9 +110,9 @@
               <ng-container matColumnDef="status">
                 <th mat-header-cell *matHeaderCellDef>Status</th>
                 <td mat-cell *matCellDef="let entry">
-                  <span class="status-chip" [ngClass]="entry.status">
+                  <mat-chip highlighted class="status-chip" [ngClass]="entry.status">
                     {{ statusLabel(entry.status) }}
-                  </span>
+                  </mat-chip>
                 </td>
               </ng-container>
 
@@ -139,11 +155,17 @@
       <mat-card-content>
         <p class="eyebrow">Status Breakdown</p>
         <h2>How the list is moving</h2>
+        <p class="sidebar-note">
+          Most common status: <strong>{{ dominantStatus().label }}</strong>
+        </p>
 
         <ul class="status-list">
           @for (status of statusOptions; track status.value) {
             <li>
-              <span class="status-chip" [ngClass]="status.value">{{ status.label }}</span>
+              <div class="status-meta">
+                <mat-chip highlighted class="status-chip" [ngClass]="status.value">{{ status.label }}</mat-chip>
+                <small>{{ statusShare(status.value) }}%</small>
+              </div>
               <strong>{{ statusCounts()[status.value] }}</strong>
             </li>
           }
