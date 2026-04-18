@@ -51,6 +51,9 @@
 }
 
 .brand-copy .name {
+  color: #ffffff;
+}
+.brand-copy .name .accent {
   color: #3b82f6;
 }
 
