@@ -1,0 +1,127 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ isNew ? 'Create Query' : 'Edit Submission' }}</p>
+      <h1>{{ pageTitle() }}</h1>
+      <p class="subcopy">
+        Capture the essentials, keep notes close by, and update the submission as the process moves.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button mat-stroked-button type="button" (click)="goBack()">Back</button>
+      <button mat-flat-button type="button" (click)="save()">Save</button>
+    </div>
+  </header>
+
+  <section class="editor-grid">
+    <mat-card class="section-card form-card">
+      <mat-card-content>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Agent name</mat-label>
+            <input matInput [formField]="queryForm.agentName" />
+            @if (showError(queryForm.agentName)) {
+              <mat-error>{{ fieldMessages(queryForm.agentName)[0] }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Agency</mat-label>
+            <input matInput [formField]="queryForm.agency" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Project title</mat-label>
+            <input matInput [formField]="queryForm.projectTitle" />
+            @if (showError(queryForm.projectTitle)) {
+              <mat-error>{{ fieldMessages(queryForm.projectTitle)[0] }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Genre</mat-label>
+            <input matInput [formField]="queryForm.genre" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select [formField]="queryForm.status">
+              @for (status of statusOptions; track status.value) {
+                <mat-option [value]="status.value">{{ status.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date sent</mat-label>
+            <input matInput type="date" [formField]="queryForm.dateSent" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Response date</mat-label>
+            <input matInput type="date" [formField]="queryForm.responseDate" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Website</mat-label>
+            <input matInput [formField]="queryForm.website" placeholder="https://agency-site.example" />
+            @if (showError(queryForm.website)) {
+              <mat-error>{{ fieldMessages(queryForm.website)[0] }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-span">
+            <mat-label>Materials sent</mat-label>
+            <input matInput [formField]="queryForm.materialsSent" placeholder="Query + synopsis, query only, first 50 pages..." />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-span">
+            <mat-label>Notes</mat-label>
+            <textarea matInput rows="7" [formField]="queryForm.notes"></textarea>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="side-column">
+      <mat-card class="section-card meta-card">
+        <mat-card-content>
+          <p class="eyebrow">Current Status</p>
+          <span class="status-chip" [ngClass]="model().status">{{ statusLabel(model().status) }}</span>
+
+          <div class="meta-block">
+            <h3>Metadata</h3>
+            @if (metadata(); as entry) {
+              <dl>
+                <div>
+                  <dt>Created</dt>
+                  <dd>{{ entry.createdAt | date: 'MMM d, y, h:mm a' }}</dd>
+                </div>
+                <div>
+                  <dt>Updated</dt>
+                  <dd>{{ entry.updatedAt | date: 'MMM d, y, h:mm a' }}</dd>
+                </div>
+              </dl>
+            } @else {
+              <p class="muted">Timestamps appear after the first save.</p>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="section-card action-card">
+        <mat-card-content>
+          <p class="eyebrow">Actions</p>
+          <div class="stacked-actions">
+            <button mat-flat-button type="button" (click)="save()">Save Query</button>
+            <button mat-stroked-button type="button" (click)="goBack()">Return to dashboard</button>
+            @if (!isNew) {
+              <button mat-button type="button" class="danger-button" (click)="delete()">Delete query</button>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at top, rgba(207, 98, 66, 0.18), transparent 28rem),
+    radial-gradient(circle at right top, rgba(162, 74, 67, 0.16), transparent 24rem),
+    linear-gradient(180deg, #130f12 0%, #171216 38%, #0e0b0e 100%);
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  gap: 0.75rem;
+  min-height: 4.75rem;
+  padding: 0.75rem clamp(1rem, 2vw, 2rem);
+  border-bottom: 1px solid rgba(245, 233, 225, 0.1);
+  background: rgba(18, 14, 17, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #f2bf8d, #cb6f53 58%, #8f3c38);
+  color: #140f10;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-copy strong {
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-copy span {
+  color: rgba(248, 240, 236, 0.72);
+  font-size: 0.8rem;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.active-link {
+  border-color: rgba(242, 191, 141, 0.7);
+}
+
+.app-content {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 2rem) 0 2.5rem;
+}
+
+@media (max-width: 760px) {
+  .app-toolbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .app-content {
+    width: min(100%, calc(100% - 1rem));
+  }
+}
