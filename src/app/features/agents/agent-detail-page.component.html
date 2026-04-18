@@ -11,9 +11,13 @@
 
       <div class="header-actions">
         <a mat-stroked-button routerLink="/agents">Browse agents</a>
-        <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: selectedAgent.id }">
-          Query this agent
-        </a>
+        @if (hasTrackedQuery()) {
+          <button mat-flat-button type="button" disabled>Query Submitted</button>
+        } @else {
+          <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: selectedAgent.id }">
+            Query this agent
+          </a>
+        }
       </div>
     </header>
 

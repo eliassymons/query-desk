@@ -84,7 +84,13 @@ export class QueryEditorPageComponent {
     } satisfies AgentProfile;
   });
   protected readonly model = signal<QueryFormValue>(
-    this.existingEntry() ? toQueryFormValue(this.existingEntry() as QueryEntry) : createEmptyQueryFormValue()
+    this.existingEntry()
+      ? toQueryFormValue(this.existingEntry() as QueryEntry)
+      : {
+          ...createEmptyQueryFormValue(),
+          status: 'queried',
+          dateSent: todayAsIsoDate()
+        }
   );
   protected readonly queryForm = form(this.model, (path) => {
     required(path.projectTitle, { message: 'Project title is required.' });
@@ -187,4 +193,8 @@ export class QueryEditorPageComponent {
         return 'Please review this field.';
     }
   }
+}
+
+function todayAsIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
 }

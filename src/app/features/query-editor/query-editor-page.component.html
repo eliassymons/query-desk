@@ -57,32 +57,36 @@
             <input matInput [formField]="queryForm.genre" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline">
-            <mat-label>Status</mat-label>
-            <mat-select [formField]="queryForm.status">
-              @for (status of statusOptions; track status.value) {
-                <mat-option [value]="status.value">{{ status.label }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
+          @if (!isNew) {
+            <mat-form-field appearance="outline">
+              <mat-label>Status</mat-label>
+              <mat-select [formField]="queryForm.status">
+                @for (status of statusOptions; track status.value) {
+                  <mat-option [value]="status.value">{{ status.label }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
 
-          <mat-form-field appearance="outline">
-            <mat-label>Date sent</mat-label>
-            <input matInput type="date" [formField]="queryForm.dateSent" />
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Response date</mat-label>
-            <input matInput type="date" [formField]="queryForm.responseDate" />
-            @if (showError(queryForm.responseDate)) {
-              <mat-error>{{ fieldMessages(queryForm.responseDate)[0] }}</mat-error>
-            }
-          </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Date sent</mat-label>
+              <input matInput type="date" [formField]="queryForm.dateSent" />
+            </mat-form-field>
+          }
 
           <mat-form-field appearance="outline" class="full-span">
             <mat-label>Materials sent</mat-label>
             <input matInput [formField]="queryForm.materialsSent" placeholder="Query + synopsis, query only, first 50 pages..." />
           </mat-form-field>
+
+          @if (!isNew) {
+            <mat-form-field appearance="outline">
+              <mat-label>Response date</mat-label>
+              <input matInput type="date" [formField]="queryForm.responseDate" />
+              @if (showError(queryForm.responseDate)) {
+                <mat-error>{{ fieldMessages(queryForm.responseDate)[0] }}</mat-error>
+              }
+            </mat-form-field>
+          }
 
           <mat-form-field appearance="outline" class="full-span">
             <mat-label>Notes</mat-label>

@@ -71,9 +71,13 @@
 
             <div class="row-actions">
               <a mat-button [routerLink]="['/agents', agent.id]">View profile</a>
-              <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
-                Query this agent
-              </a>
+              @if (hasTrackedQuery(agent.id, agent.name)) {
+                <button mat-flat-button type="button" disabled>Query Submitted</button>
+              } @else {
+                <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
+                  Query this agent
+                </a>
+              }
             </div>
           </div>
         } @empty {

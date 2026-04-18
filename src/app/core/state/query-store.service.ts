@@ -87,7 +87,14 @@ export class QueryStoreService {
       id: generateId(),
       createdAt: now,
       updatedAt: now,
-      ...fromQueryFormValue(value, agent)
+      ...fromQueryFormValue(
+        {
+          ...value,
+          status: 'queried',
+          dateSent: now.slice(0, 10)
+        },
+        agent
+      )
     };
 
     this.entries.update((entries) => [created, ...entries]);

@@ -25,4 +25,5 @@ export class AgentDetailPageComponent {
   protected readonly existingQueries = computed(() =>
     this.store.entries().filter((entry) => entry.agentId === this.agentId || entry.agentName === this.agent?.name)
   );
+  protected readonly hasTrackedQuery = computed(() => this.existingQueries().length > 0);
 }
