@@ -34,13 +34,14 @@
 .brand-mark {
   display: grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: 0.9rem;
-  background: linear-gradient(135deg, #f2bf8d, #cb6f53 58%, #8f3c38);
-  color: #140f10;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  inline-size: 3rem;
+  block-size: 3rem;
+  color: #3b82f6;
+  font-family: "Arial Black", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .brand-copy {
@@ -77,6 +78,10 @@
   .app-toolbar {
     flex-wrap: wrap;
     align-items: flex-start;
+  }
+
+  .brand-copy {
+    display: none;
   }
 
   .toolbar-spacer {

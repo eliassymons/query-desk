@@ -1,12 +1,8 @@
 <section class="page-shell">
   <header class="page-header hero">
     <div class="hero-copy">
-      <p class="eyebrow">Writer Workflow</p>
+      <img class="hero-logo" src="querydesk-logo.svg" alt="QueryDesk" />
       <h1>Track queries like a real product, not a spreadsheet.</h1>
-      <p>
-        Keep every agent, status update, and submission note in one focused dashboard built for the
-        querying season.
-      </p>
     </div>
 
     <mat-card class="section-card hero-note">
@@ -53,10 +49,7 @@
           <div class="filters">
             <mat-form-field appearance="outline">
               <mat-label>Status</mat-label>
-              <mat-select
-                [value]="filters().status"
-                (valueChange)="setStatusFilter($event)"
-              >
+              <mat-select [value]="filters().status" (valueChange)="setStatusFilter($event)">
                 <mat-option value="all">All statuses</mat-option>
                 @for (status of statusOptions; track status.value) {
                   <mat-option [value]="status.value">{{ status.label }}</mat-option>

@@ -1,7 +1,7 @@
 <div class="app-shell">
   <mat-toolbar class="app-toolbar">
     <a class="brand" routerLink="/">
-      <span class="brand-mark">QT</span>
+      <span class="brand-mark" aria-hidden="true">QD</span>
       <span class="brand-copy">
         <strong>QueryDesk</strong>
         <span>Keep every submission in one place.</span>
@@ -10,7 +10,12 @@
 
     <span class="toolbar-spacer"></span>
 
-    <a mat-stroked-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+    <a
+      mat-stroked-button
+      routerLink="/"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
       Dashboard
     </a>
     <a mat-flat-button routerLink="/agents" routerLinkActive="active-link">Browse Agents</a>
