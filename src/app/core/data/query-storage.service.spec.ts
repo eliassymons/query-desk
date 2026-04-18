@@ -14,11 +14,11 @@ describe('QueryStorageService', () => {
     const entries = service.load();
 
     expect(entries.length).toBeGreaterThan(0);
-    expect(localStorage.getItem('query-tracker.entries.v1')).toContain('seed-1');
+    expect(localStorage.getItem('querydesk.entries.v1')).toContain('seed-1');
   });
 
   it('falls back to an empty list when stored data is malformed', () => {
-    localStorage.setItem('query-tracker.entries.v1', '{"bad": true');
+    localStorage.setItem('querydesk.entries.v1', '{"bad": true');
 
     expect(service.load()).toEqual([]);
   });

@@ -8,7 +8,7 @@ export const routes: Routes = [
   {
     path: '',
     component: DashboardPageComponent,
-    title: 'Query Tracker'
+    title: 'QueryDesk'
   },
   {
     path: 'agents',

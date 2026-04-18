@@ -30,7 +30,7 @@ describe('QueryStoreService', () => {
 
     expect(service.getById(created.id)?.agentName).toBe('Nina Hart');
     expect(service.stats().total).toBeGreaterThan(0);
-    expect(localStorage.getItem('query-tracker.entries.v1')).toContain('Glass Harbor');
+    expect(localStorage.getItem('querydesk.entries.v1')).toContain('Glass Harbor');
   });
 
   it('filters and sorts without mutating raw entries', () => {

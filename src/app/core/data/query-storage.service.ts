@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { QueryEntry, QueryStatus } from '../models/query.models';
 
-const STORAGE_KEY = 'query-tracker.entries.v1';
+const STORAGE_KEY = 'querydesk.entries.v1';
 
 @Injectable({ providedIn: 'root' })
 export class QueryStorageService {
