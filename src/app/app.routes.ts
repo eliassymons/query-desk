@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AboutPageComponent } from './features/about/about-page.component';
 import { AgentBrowsePageComponent } from './features/agents/agent-browse-page.component';
 import { AgentDetailPageComponent } from './features/agents/agent-detail-page.component';
 import { DashboardPageComponent } from './features/dashboard/dashboard-page.component';
@@ -19,6 +20,11 @@ export const routes: Routes = [
     path: 'agents/:id',
     component: AgentDetailPageComponent,
     title: 'Agent Detail'
+  },
+  {
+    path: 'about',
+    component: AboutPageComponent,
+    title: 'About QueryDesk'
   },
   {
     path: 'queries/new',

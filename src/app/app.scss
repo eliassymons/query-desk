@@ -11,15 +11,20 @@
     linear-gradient(180deg, #130f12 0%, #171216 38%, #0e0b0e 100%);
 }
 
-.app-toolbar {
+.app-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  gap: 0.75rem;
-  min-height: 4.75rem;
-  padding: 0.75rem clamp(1rem, 2vw, 2rem);
   border-bottom: 1px solid rgba(245, 233, 225, 0.1);
   background: #171216;
+}
+
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0rem clamp(1rem, 2vw, 2rem);
 }
 
 .brand {
@@ -61,8 +66,48 @@
   flex: 1 1 auto;
 }
 
-.active-link {
-  border-color: rgba(242, 191, 141, 0.7);
+.app-nav {
+  --mdc-tab-indicator-active-indicator-color: #3b82f6;
+  --mat-tab-header-active-label-text-color: #dce9ff;
+  --mat-tab-header-inactive-label-text-color: rgba(248, 240, 236, 0.74);
+  --mat-tab-header-active-ripple-color: rgba(59, 130, 246, 0.24);
+  --mat-tab-header-inactive-ripple-color: rgba(248, 240, 236, 0.16);
+  --mat-tab-header-divider-color: transparent;
+  --mat-tab-container-height: 4rem;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.app-nav .mat-mdc-tab-link-container,
+.app-nav .mat-mdc-tab-links {
+  align-items: center;
+  min-height: 0;
+}
+
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 0;
+  opacity: 0.9;
+}
+
+.nav-action.mdc-tab--active {
+  opacity: 1;
+}
+
+.nav-action mat-icon,
+.nav-action.mdc-tab--active mat-icon {
+  color: inherit;
+}
+
+.nav-action mat-icon {
+  font-size: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .app-content {
@@ -73,11 +118,14 @@
 
 @media (max-width: 760px) {
   .app-toolbar {
-    flex-wrap: wrap;
-    align-items: flex-start;
+    justify-content: center;
   }
 
-  .brand-copy {
+  .app-nav {
+    width: 100%;
+  }
+
+  .brand {
     display: none;
   }
 

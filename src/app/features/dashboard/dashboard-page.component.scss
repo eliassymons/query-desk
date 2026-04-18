@@ -37,6 +37,22 @@
   margin-top: 1.15rem;
 }
 
+.hero-primary-action {
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hero-primary-action mat-icon {
+  font-size: 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
 .hero-panel {
   min-width: min(100%, 20rem);
   max-width: 24rem;

@@ -1,23 +1,31 @@
 @use '@angular/material' as mat;
 @use './styles/typography';
 
-$query-tracker-theme: mat.define-theme((
-  color: (
-    theme-type: dark,
-    primary: mat.$azure-palette,
-    tertiary: mat.$cyan-palette
-  ),
-  typography: (
-    brand-family: '"Fraunces", "Georgia", serif',
-    plain-family: '"Inter", "Segoe UI", sans-serif'
-  ),
-  density: (
-    scale: -1
+$query-tracker-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: dark,
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: (
+      brand-family: '"Fraunces", "Georgia", serif',
+      plain-family: '"Inter", "Segoe UI", sans-serif',
+    ),
+    density: (
+      scale: -1,
+    ),
   )
-));
+);
 
 @include mat.core();
 @include mat.all-component-themes($query-tracker-theme);
+
+@include mat.tabs-overrides(
+  (
+    container-height: 5rem,
+  )
+);
 
 html {
   color-scheme: dark;
@@ -28,7 +36,7 @@ body {
   min-height: 100vh;
   background: #0e0b0e;
   color: #f8f2ef;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
 * {
@@ -73,7 +81,7 @@ select {
 
 .status-chip {
   --mdc-chip-container-shape-radius: 999px;
-  --mdc-chip-label-text-font: "Inter", "Segoe UI", sans-serif;
+  --mdc-chip-label-text-font: 'Inter', 'Segoe UI', sans-serif;
   --mdc-chip-label-text-size: 0.75rem;
   --mdc-chip-label-text-weight: 700;
   --mdc-chip-label-text-line-height: 1.15rem;

@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.about-header {
+  align-items: end;
+}
+
+.about-subcopy {
+  margin-top: 1rem;
+  max-width: 42rem;
+  color: rgba(247, 238, 233, 0.78);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-grid h2 {
+  margin: 0.35rem 0 0;
+}
+
+@media (max-width: 980px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
