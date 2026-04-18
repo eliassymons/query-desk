@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use './styles/typography';
 
 $query-tracker-theme: mat.define-theme((
   color: (
@@ -62,9 +63,6 @@ select {
 
 .eyebrow {
   color: rgba(245, 226, 214, 0.7);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .section-card {

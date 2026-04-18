@@ -3,8 +3,8 @@
     <div class="hero-copy">
       <p class="eyebrow">Writer Workflow</p>
       <img class="hero-logo" src="querydesk-logo.svg" alt="QueryDesk" />
-      <h1>All your submissions in one place.</h1>
-      <p class="hero-subcopy">
+      <h1 class="type-display">All your submissions in one place.</h1>
+      <p class="hero-subcopy type-body">
         Keep every agent, status update, and submission note in one focused workspace built for the
         querying season.
       </p>
@@ -17,24 +17,24 @@
     <mat-card class="section-card hero-panel">
       <mat-card-content>
         <p class="eyebrow">Desk Snapshot</p>
-        <h2>{{ stats().total }} submissions tracked</h2>
-        <p class="hero-panel-copy">
+        <h2 class="type-panel-title">{{ stats().total }} submissions tracked</h2>
+        <p class="hero-panel-copy type-body-muted">
           Most of your activity is currently in
           <strong>{{ dominantStatus().label.toLowerCase() }}</strong>.
         </p>
 
         <div class="hero-panel-metrics">
           <div>
-            <span>Active</span>
-            <strong>{{ stats().active }}</strong>
+            <span class="type-metric-label">Active</span>
+            <strong class="type-metric-value">{{ stats().active }}</strong>
           </div>
           <div>
-            <span>Requests</span>
-            <strong>{{ stats().requests }}</strong>
+            <span class="type-metric-label">Requests</span>
+            <strong class="type-metric-value">{{ stats().requests }}</strong>
           </div>
           <div>
-            <span>Closed</span>
-            <strong>{{ stats().rejections + stats().offers }}</strong>
+            <span class="type-metric-label">Closed</span>
+            <strong class="type-metric-value">{{ stats().rejections + stats().offers }}</strong>
           </div>
         </div>
       </mat-card-content>
@@ -46,9 +46,9 @@
       <mat-card class="section-card summary-card" [ngClass]="card.tone">
         <mat-card-content>
           <span class="summary-kicker"></span>
-          <p>{{ card.label }}</p>
-          <strong>{{ card.value }}</strong>
-          <small>{{ card.note }}</small>
+          <p class="type-ui-label">{{ card.label }}</p>
+          <strong class="type-stat">{{ card.value }}</strong>
+          <small class="type-stat-subtle">{{ card.note }}</small>
         </mat-card-content>
       </mat-card>
     }
@@ -92,8 +92,8 @@
                 <th mat-header-cell *matHeaderCellDef>Agent</th>
                 <td mat-cell *matCellDef="let entry">
                   <div class="agent-cell">
-                    <strong>{{ entry.agentName }}</strong>
-                    <span>{{ entry.genre || 'Genre not set' }}</span>
+                    <strong class="type-strong">{{ entry.agentName }}</strong>
+                    <span class="type-meta">{{ entry.genre || 'Genre not set' }}</span>
                   </div>
                 </td>
               </ng-container>
@@ -102,7 +102,7 @@
                 <th mat-header-cell *matHeaderCellDef>Agency</th>
                 <td mat-cell *matCellDef="let entry">
                   <div class="agency-cell">
-                    <strong>{{ entry.agency || 'Independent / unknown agency' }}</strong>
+                    <strong class="type-strong">{{ entry.agency || 'Independent / unknown agency' }}</strong>
                   </div>
                 </td>
               </ng-container>

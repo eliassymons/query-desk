@@ -1,0 +1,77 @@
+.type-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.type-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.45rem);
+  line-height: 0.92;
+  font-weight: 700;
+}
+
+.type-panel-title {
+  font-size: 1.75rem;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.type-body-muted {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.type-ui-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-stat {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.type-stat-subtle {
+  font-size: 0.82rem;
+}
+
+.type-metric-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-metric-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.type-strong {
+  font-weight: 700;
+}
+
+.type-meta {
+  font-size: 0.86rem;
+}
+
+.type-brand {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.type-brand-subtle {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
