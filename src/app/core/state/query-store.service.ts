@@ -119,6 +119,10 @@ export class QueryStoreService {
   delete(id: string): void {
     this.entries.update((entries) => entries.filter((entry) => entry.id !== id));
   }
+
+  resetDemoEntries(): void {
+    this.entries.set(this.storage.seed());
+  }
 }
 
 function compareEntries(left: QueryEntry, right: QueryEntry, sort: QuerySort): number {

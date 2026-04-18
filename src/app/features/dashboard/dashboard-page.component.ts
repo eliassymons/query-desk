@@ -11,7 +11,13 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { QueryStoreService } from '../../core/state/query-store.service';
-import { QUERY_STATUS_OPTIONS, QuerySort, QueryStatus, getStatusLabel } from '../../core/models/query.models';
+import {
+  QUERY_STATUS_OPTIONS,
+  QueryEntry,
+  QuerySort,
+  QueryStatus,
+  getStatusLabel
+} from '../../core/models/query.models';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -38,7 +44,7 @@ export class DashboardPageComponent {
   protected readonly stats = this.store.stats;
   protected readonly filters = this.store.filters;
   protected readonly statusOptions = QUERY_STATUS_OPTIONS;
-  protected readonly displayedColumns = ['agentName', 'agency', 'status', 'dateSent', 'updatedAt', 'actions'];
+  protected readonly displayedColumns = ['agentName', 'agency', 'genre', 'status', 'dateSent', 'actions'];
   protected readonly sortOptions: Array<{ value: QuerySort; label: string }> = [
     { value: 'updated-desc', label: 'Recently updated' },
     { value: 'agent-asc', label: 'Agent name' },
@@ -105,6 +111,22 @@ export class DashboardPageComponent {
 
   protected statusLabel(status: QueryStatus): string {
     return getStatusLabel(status);
+  }
+
+  protected actionLabel(entry: QueryEntry): string {
+    switch (entry.status) {
+      case 'partial':
+      case 'full':
+      case 'offer':
+        return 'Respond';
+      case 'queried':
+      case 'to-query':
+        return 'Update status';
+      case 'rejected':
+      case 'cnr':
+      default:
+        return 'View';
+    }
   }
 
   protected statusShare(status: QueryStatus): number {
