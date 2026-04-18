@@ -15,6 +15,8 @@ export interface QueryEntry {
   notes: string;
   responseDate?: string;
   website?: string;
+  attachmentName?: string;
+  attachmentDataUrl?: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -40,6 +42,8 @@ export interface QueryFormValue {
   materialsSent: string;
   notes: string;
   responseDate: string;
+  attachmentName: string;
+  attachmentDataUrl: string;
 }
 
 export interface AgentProfile {
@@ -86,7 +90,9 @@ export function createEmptyQueryFormValue(): QueryFormValue {
     status: 'to-query',
     materialsSent: '',
     notes: '',
-    responseDate: ''
+    responseDate: '',
+    attachmentName: '',
+    attachmentDataUrl: ''
   };
 }
 
@@ -98,7 +104,9 @@ export function toQueryFormValue(entry: QueryEntry): QueryFormValue {
     status: entry.status,
     materialsSent: entry.materialsSent,
     notes: entry.notes,
-    responseDate: entry.responseDate ?? ''
+    responseDate: entry.responseDate ?? '',
+    attachmentName: entry.attachmentName ?? '',
+    attachmentDataUrl: entry.attachmentDataUrl ?? ''
   };
 }
 
@@ -118,6 +126,8 @@ export function fromQueryFormValue(
     notes: value.notes.trim(),
     responseDate: normalizeOptionalString(value.responseDate),
     website: normalizeOptionalString(agent.website),
+    attachmentName: normalizeOptionalString(value.attachmentName),
+    attachmentDataUrl: normalizeOptionalString(value.attachmentDataUrl)
   };
 }
 

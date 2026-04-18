@@ -37,6 +37,34 @@
   color: rgba(245, 236, 231, 0.76);
 }
 
+.attachment-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(244, 232, 225, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.attachment-copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.attachment-copy strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.attachment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .full-span {
   grid-column: 1 / -1;
 }
@@ -100,5 +128,14 @@ dd {
   .header-actions {
     width: 100%;
     flex-wrap: wrap;
+  }
+
+  .attachment-panel {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .attachment-actions {
+    justify-content: start;
   }
 }

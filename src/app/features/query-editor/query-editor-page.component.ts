@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -33,6 +34,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog/c
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
+    MatIconModule,
     MatInputModule,
     MatSelectModule
   ],
@@ -55,6 +57,14 @@ export class QueryEditorPageComponent {
   protected readonly queryId = this.route.snapshot.paramMap.get('id');
   protected readonly selectedAgentId = this.route.snapshot.queryParamMap.get('agentId');
   protected readonly existingEntry = computed(() => (this.queryId ? this.store.getById(this.queryId) : undefined));
+  protected readonly genreOptions = computed(() => {
+    const catalogGenres = this.catalog
+      .getAll()
+      .flatMap((agent) => agent.genres);
+    const currentGenre = this.model().genre.trim();
+
+    return [...new Set([...catalogGenres, currentGenre].filter(Boolean))].sort((left, right) => left.localeCompare(right));
+  });
   protected readonly selectedAgent = computed(() => {
     if (this.isNew && this.selectedAgentId) {
       return this.catalog.getById(this.selectedAgentId);
@@ -94,6 +104,8 @@ export class QueryEditorPageComponent {
   );
   protected readonly queryForm = form(this.model, (path) => {
     required(path.projectTitle, { message: 'Project title is required.' });
+    required(path.genre, { message: 'Genre is required.' });
+    required(path.notes, { message: 'Query letter is required.' });
     required(path.status, { message: 'Status is required.' });
     pattern(path.dateSent, /^$|^\d{4}-\d{2}-\d{2}$/, { message: 'Use a valid date.' });
     pattern(path.responseDate, /^$|^\d{4}-\d{2}-\d{2}$/, { message: 'Use a valid date.' });
@@ -102,11 +114,32 @@ export class QueryEditorPageComponent {
   protected readonly pageTitle = computed(() =>
     this.isNew ? 'Start query' : `Edit ${this.existingEntry()?.agentName ?? 'query'}`
   );
+  protected readonly attachmentName = computed(() => this.model().attachmentName);
+  protected readonly primaryActionLabel = computed(() => (this.isNew ? 'Submit Query' : 'Save Query'));
+  protected readonly canSubmit = computed(() => {
+    if (!this.selectedAgent()) {
+      return false;
+    }
+
+    if (!this.isNew) {
+      return true;
+    }
+
+    const value = this.model();
+    return (
+      !this.queryForm().invalid() &&
+      !!value.projectTitle.trim() &&
+      !!value.genre.trim() &&
+      !!value.notes.trim() &&
+      !!value.attachmentName.trim() &&
+      !!value.attachmentDataUrl.trim()
+    );
+  });
 
   protected async save(): Promise<void> {
     this.submitAttempted.set(true);
 
-    if (this.queryForm().invalid()) {
+    if (this.queryForm().invalid() || (this.isNew && !this.canSubmit())) {
       this.snackBar.open('Add the required details before saving.', 'Dismiss', {
         duration: 3000
       });
@@ -169,6 +202,43 @@ export class QueryEditorPageComponent {
     return this.router.navigate(['/agents']);
   }
 
+  protected async handleAttachmentSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const dataUrl = await readFileAsDataUrl(file);
+    this.model.update((value) => ({
+      ...value,
+      attachmentName: file.name,
+      attachmentDataUrl: dataUrl
+    }));
+
+    if (input) {
+      input.value = '';
+    }
+  }
+
+  protected clearAttachment(): void {
+    this.model.update((value) => ({
+      ...value,
+      attachmentName: '',
+      attachmentDataUrl: ''
+    }));
+  }
+
+  protected openAttachment(): void {
+    const attachment = this.model().attachmentDataUrl;
+    if (!attachment || typeof window === 'undefined') {
+      return;
+    }
+
+    window.open(attachment, '_blank', 'noopener');
+  }
+
   protected statusLabel(status: QueryEntry['status']): string {
     return getStatusLabel(status);
   }
@@ -197,4 +267,13 @@ export class QueryEditorPageComponent {
 
 function todayAsIsoDate(): string {
   return new Date().toISOString().slice(0, 10);
+}
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
 }

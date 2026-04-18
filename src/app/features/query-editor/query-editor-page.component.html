@@ -25,7 +25,9 @@
 
     <div class="header-actions">
       <button mat-stroked-button type="button" (click)="goBack()">Back</button>
-      <button mat-flat-button type="button" (click)="save()">Save</button>
+      <button mat-flat-button type="button" [disabled]="!canSubmit()" (click)="save()">
+        {{ primaryActionLabel() }}
+      </button>
     </div>
   </header>
 
@@ -54,7 +56,14 @@
 
           <mat-form-field appearance="outline">
             <mat-label>Genre</mat-label>
-            <input matInput [formField]="queryForm.genre" />
+            <mat-select [formField]="queryForm.genre">
+              @for (genre of genreOptions(); track genre) {
+                <mat-option [value]="genre">{{ genre }}</mat-option>
+              }
+            </mat-select>
+            @if (showError(queryForm.genre)) {
+              <mat-error>{{ fieldMessages(queryForm.genre)[0] }}</mat-error>
+            }
           </mat-form-field>
 
           @if (!isNew) {
@@ -73,10 +82,29 @@
             </mat-form-field>
           }
 
-          <mat-form-field appearance="outline" class="full-span">
-            <mat-label>Materials sent</mat-label>
-            <input matInput [formField]="queryForm.materialsSent" placeholder="Query + synopsis, query only, first 50 pages..." />
-          </mat-form-field>
+          <div class="attachment-panel full-span">
+            <div class="attachment-copy">
+              <span class="eyebrow">Attachment</span>
+              @if (attachmentName()) {
+                <strong>{{ attachmentName() }}</strong>
+              } @else {
+                <strong>No file attached</strong>
+              }
+            </div>
+
+            <div class="attachment-actions">
+              <input #attachmentInput type="file" hidden (change)="handleAttachmentSelected($event)" />
+              <button mat-stroked-button type="button" (click)="attachmentInput.click()">
+                <mat-icon fontSet="material-symbols-outlined">attach_file</mat-icon>
+                <span>{{ attachmentName() ? 'Replace attachment' : 'Attach file' }}</span>
+              </button>
+
+              @if (attachmentName()) {
+                <button mat-button type="button" (click)="openAttachment()">Open</button>
+                <button mat-button type="button" (click)="clearAttachment()">Remove</button>
+              }
+            </div>
+          </div>
 
           @if (!isNew) {
             <mat-form-field appearance="outline">
@@ -89,8 +117,16 @@
           }
 
           <mat-form-field appearance="outline" class="full-span">
-            <mat-label>Notes</mat-label>
-            <textarea matInput rows="7" [formField]="queryForm.notes"></textarea>
+            <mat-label>Query letter</mat-label>
+            <textarea
+              matInput
+              rows="7"
+              [formField]="queryForm.notes"
+              placeholder="Paste your query letter here."
+            ></textarea>
+            @if (showError(queryForm.notes)) {
+              <mat-error>{{ fieldMessages(queryForm.notes)[0] }}</mat-error>
+            }
           </mat-form-field>
         </div>
       </mat-card-content>
@@ -99,8 +135,10 @@
     <div class="side-column">
       <mat-card class="section-card meta-card">
         <mat-card-content>
-          <p class="eyebrow">Current Status</p>
-          <span class="status-chip" [ngClass]="model().status">{{ statusLabel(model().status) }}</span>
+          @if (!isNew) {
+            <p class="eyebrow">Current Status</p>
+            <span class="status-chip" [ngClass]="model().status">{{ statusLabel(model().status) }}</span>
+          }
 
           @if (selectedAgent(); as agent) {
             <div class="meta-block">
@@ -134,7 +172,9 @@
         <mat-card-content>
           <p class="eyebrow">Actions</p>
           <div class="stacked-actions">
-            <button mat-flat-button type="button" (click)="save()">Save Query</button>
+            <button mat-flat-button type="button" [disabled]="!canSubmit()" (click)="save()">
+              {{ primaryActionLabel() }}
+            </button>
             <a mat-stroked-button [routerLink]="['/agents', selectedAgent()!.id]">Back to agent</a>
             @if (!isNew) {
               <button mat-button type="button" class="danger-button" (click)="delete()">Delete query</button>

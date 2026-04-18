@@ -15,32 +15,6 @@
         </a>
       </div>
     </div>
-
-    <mat-card class="section-card hero-panel">
-      <mat-card-content>
-        <p class="eyebrow">Desk Snapshot</p>
-        <h2 class="type-panel-title">{{ stats().total }} submissions tracked</h2>
-        <p class="hero-panel-copy type-body-muted">
-          Most of your activity is currently in
-          <strong>{{ dominantStatus().label.toLowerCase() }}</strong>.
-        </p>
-
-        <div class="hero-panel-metrics">
-          <div>
-            <span class="type-metric-label">Active</span>
-            <strong class="type-metric-value">{{ stats().active }}</strong>
-          </div>
-          <div>
-            <span class="type-metric-label">Requests</span>
-            <strong class="type-metric-value">{{ stats().requests }}</strong>
-          </div>
-          <div>
-            <span class="type-metric-label">Closed</span>
-            <strong class="type-metric-value">{{ stats().rejections + stats().offers }}</strong>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
   </header>
 
   <section class="summary-grid">
@@ -102,7 +76,9 @@
                 <th mat-header-cell *matHeaderCellDef>Agency</th>
                 <td mat-cell *matCellDef="let entry">
                   <div class="agency-cell">
-                    <strong class="type-strong">{{ entry.agency || 'Independent / unknown agency' }}</strong>
+                    <strong class="type-strong">{{
+                      entry.agency || 'Independent / unknown agency'
+                    }}</strong>
                   </div>
                 </td>
               </ng-container>
@@ -165,7 +141,9 @@
           @for (status of statusOptions; track status.value) {
             <li>
               <div class="status-meta">
-                <mat-chip highlighted class="status-chip" [ngClass]="status.value">{{ status.label }}</mat-chip>
+                <mat-chip highlighted class="status-chip" [ngClass]="status.value">{{
+                  status.label
+                }}</mat-chip>
                 <small>{{ statusShare(status.value) }}%</small>
               </div>
               <strong>{{ statusCounts()[status.value] }}</strong>
