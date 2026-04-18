@@ -4,6 +4,7 @@ export type QuerySort = 'updated-desc' | 'agent-asc' | 'date-sent-desc' | 'statu
 
 export interface QueryEntry {
   id: string;
+  agentId?: string;
   agentName: string;
   agency: string;
   projectTitle: string;
@@ -32,8 +33,6 @@ export interface DashboardStats {
 }
 
 export interface QueryFormValue {
-  agentName: string;
-  agency: string;
   projectTitle: string;
   genre: string;
   dateSent: string;
@@ -41,7 +40,20 @@ export interface QueryFormValue {
   materialsSent: string;
   notes: string;
   responseDate: string;
+}
+
+export interface AgentProfile {
+  id: string;
+  name: string;
+  agency: string;
+  location: string;
+  genres: string[];
+  wishlist: string[];
+  responseWindow: string;
+  submissionNotes: string;
+  bio: string;
   website: string;
+  priority: 'high' | 'medium' | 'watch';
 }
 
 export interface QueryStatusOption {
@@ -68,38 +80,36 @@ export const DEFAULT_QUERY_FILTERS: QueryFilters = {
 
 export function createEmptyQueryFormValue(): QueryFormValue {
   return {
-    agentName: '',
-    agency: '',
     projectTitle: '',
     genre: '',
     dateSent: '',
     status: 'to-query',
     materialsSent: '',
     notes: '',
-    responseDate: '',
-    website: ''
+    responseDate: ''
   };
 }
 
 export function toQueryFormValue(entry: QueryEntry): QueryFormValue {
   return {
-    agentName: entry.agentName,
-    agency: entry.agency,
     projectTitle: entry.projectTitle,
     genre: entry.genre,
     dateSent: entry.dateSent ?? '',
     status: entry.status,
     materialsSent: entry.materialsSent,
     notes: entry.notes,
-    responseDate: entry.responseDate ?? '',
-    website: entry.website ?? ''
+    responseDate: entry.responseDate ?? ''
   };
 }
 
-export function fromQueryFormValue(value: QueryFormValue): Omit<QueryEntry, 'id' | 'createdAt' | 'updatedAt'> {
+export function fromQueryFormValue(
+  value: QueryFormValue,
+  agent: Pick<AgentProfile, 'id' | 'name' | 'agency' | 'website'>
+): Omit<QueryEntry, 'id' | 'createdAt' | 'updatedAt'> {
   return {
-    agentName: value.agentName.trim(),
-    agency: value.agency.trim(),
+    agentId: agent.id,
+    agentName: agent.name.trim(),
+    agency: agent.agency.trim(),
     projectTitle: value.projectTitle.trim(),
     genre: value.genre.trim(),
     dateSent: normalizeOptionalString(value.dateSent),
@@ -107,7 +117,7 @@ export function fromQueryFormValue(value: QueryFormValue): Omit<QueryEntry, 'id'
     materialsSent: value.materialsSent.trim(),
     notes: value.notes.trim(),
     responseDate: normalizeOptionalString(value.responseDate),
-    website: normalizeOptionalString(value.website),
+    website: normalizeOptionalString(agent.website),
   };
 }
 

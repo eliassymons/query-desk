@@ -21,5 +21,6 @@ describe('DashboardPageComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Query pipeline');
     expect(text).toContain('Total Queries');
+    expect(text).toContain('Browse agents');
   });
 });

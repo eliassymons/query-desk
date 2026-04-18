@@ -22,7 +22,8 @@ describe('QueryEditorPageComponent', () => {
           useValue: {
             snapshot: {
               routeConfig: { path: 'queries/new' },
-              paramMap: convertToParamMap({})
+              paramMap: convertToParamMap({}),
+              queryParamMap: convertToParamMap({ agentId: 'nina-hart' })
             }
           }
         }
@@ -34,6 +35,8 @@ describe('QueryEditorPageComponent', () => {
     const fixture = TestBed.createComponent(QueryEditorPageComponent);
     fixture.detectChanges();
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('New query');
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Start query');
+    expect(text).toContain('Selected Agent');
   });
 });

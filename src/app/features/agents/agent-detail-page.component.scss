@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.subcopy,
+.bio,
+.inline-link,
+.detail-list,
+.detail-list span {
+  color: rgba(244, 236, 231, 0.76);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.85fr);
+  gap: 1rem;
+}
+
+.detail-section {
+  margin-top: 1.5rem;
+}
+
+.detail-list {
+  margin: 0.85rem 0 0;
+  padding-left: 1.1rem;
+  line-height: 1.7;
+}
+
+.detail-list.compact {
+  padding-left: 0;
+  list-style: none;
+}
+
+.detail-list.compact li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sidebar {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+@media (max-width: 920px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

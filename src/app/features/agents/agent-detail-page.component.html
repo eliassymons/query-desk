@@ -1,0 +1,85 @@
+<section class="page-shell">
+  @if (agent; as selectedAgent) {
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">{{ selectedAgent.agency }}</p>
+        <h1>{{ selectedAgent.name }}</h1>
+        <p class="subcopy">
+          {{ selectedAgent.location }} · {{ selectedAgent.responseWindow }}
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <a mat-stroked-button routerLink="/agents">Browse agents</a>
+        <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: selectedAgent.id }">
+          Query this agent
+        </a>
+      </div>
+    </header>
+
+    <section class="detail-grid">
+      <mat-card class="section-card">
+        <mat-card-content>
+          <p class="eyebrow">About</p>
+          <p class="bio">{{ selectedAgent.bio }}</p>
+
+          <div class="detail-section">
+            <h3>Genres</h3>
+            <mat-chip-set>
+              @for (genre of selectedAgent.genres; track genre) {
+                <mat-chip>{{ genre }}</mat-chip>
+              }
+            </mat-chip-set>
+          </div>
+
+          <div class="detail-section">
+            <h3>Wishlist</h3>
+            <ul class="detail-list">
+              @for (item of selectedAgent.wishlist; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="sidebar">
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Submission Notes</p>
+            <p>{{ selectedAgent.submissionNotes }}</p>
+            <a class="inline-link" [href]="selectedAgent.website" target="_blank" rel="noopener">
+              Open agency page
+            </a>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Tracked Queries</p>
+            @if (existingQueries().length) {
+              <ul class="detail-list compact">
+                @for (entry of existingQueries(); track entry.id) {
+                  <li>
+                    <a class="inline-link" [routerLink]="['/queries', entry.id]">{{ entry.projectTitle }}</a>
+                    <span>{{ entry.updatedAt | date: 'MMM d, y' }}</span>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p>No submissions logged for this agent yet.</p>
+            }
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+  } @else {
+    <mat-card class="section-card">
+      <mat-card-content>
+        <h2>Agent not found</h2>
+        <p>The profile you tried to open is not in the current catalog.</p>
+        <a mat-flat-button routerLink="/agents">Return to browse agents</a>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

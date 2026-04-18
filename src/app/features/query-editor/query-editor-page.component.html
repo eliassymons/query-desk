@@ -1,4 +1,19 @@
 <section class="page-shell">
+  @if (!selectedAgent()) {
+    <mat-card class="section-card">
+      <mat-card-content class="missing-agent">
+        <p class="eyebrow">Choose Agent First</p>
+        <h1>Start new queries from an agent profile.</h1>
+        <p>
+          Browse the agent list, open a profile, and use “Query this agent” to create a tracked submission.
+        </p>
+        <div class="header-actions">
+          <a mat-flat-button routerLink="/agents">Browse agents</a>
+          <a mat-stroked-button routerLink="/">Return to dashboard</a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
   <header class="page-header">
     <div>
       <p class="eyebrow">{{ isNew ? 'Create Query' : 'Edit Submission' }}</p>
@@ -17,20 +32,18 @@
   <section class="editor-grid">
     <mat-card class="section-card form-card">
       <mat-card-content>
+        <div class="agent-summary">
+          <p class="eyebrow">Selected Agent</p>
+          <h2>{{ selectedAgent()!.name }}</h2>
+          <p>{{ selectedAgent()!.agency }} · {{ selectedAgent()!.responseWindow }}</p>
+          @if (selectedAgent()!.website) {
+            <a class="inline-link" [href]="selectedAgent()!.website" target="_blank" rel="noopener">
+              Open agent page
+            </a>
+          }
+        </div>
+
         <div class="form-grid">
-          <mat-form-field appearance="outline">
-            <mat-label>Agent name</mat-label>
-            <input matInput [formField]="queryForm.agentName" />
-            @if (showError(queryForm.agentName)) {
-              <mat-error>{{ fieldMessages(queryForm.agentName)[0] }}</mat-error>
-            }
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Agency</mat-label>
-            <input matInput [formField]="queryForm.agency" />
-          </mat-form-field>
-
           <mat-form-field appearance="outline">
             <mat-label>Project title</mat-label>
             <input matInput [formField]="queryForm.projectTitle" />
@@ -61,13 +74,8 @@
           <mat-form-field appearance="outline">
             <mat-label>Response date</mat-label>
             <input matInput type="date" [formField]="queryForm.responseDate" />
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Website</mat-label>
-            <input matInput [formField]="queryForm.website" placeholder="https://agency-site.example" />
-            @if (showError(queryForm.website)) {
-              <mat-error>{{ fieldMessages(queryForm.website)[0] }}</mat-error>
+            @if (showError(queryForm.responseDate)) {
+              <mat-error>{{ fieldMessages(queryForm.responseDate)[0] }}</mat-error>
             }
           </mat-form-field>
 
@@ -89,6 +97,14 @@
         <mat-card-content>
           <p class="eyebrow">Current Status</p>
           <span class="status-chip" [ngClass]="model().status">{{ statusLabel(model().status) }}</span>
+
+          @if (selectedAgent(); as agent) {
+            <div class="meta-block">
+              <h3>Agent Snapshot</h3>
+              <p>{{ agent.location }}</p>
+              <p>{{ agent.submissionNotes }}</p>
+            </div>
+          }
 
           <div class="meta-block">
             <h3>Metadata</h3>
@@ -115,7 +131,7 @@
           <p class="eyebrow">Actions</p>
           <div class="stacked-actions">
             <button mat-flat-button type="button" (click)="save()">Save Query</button>
-            <button mat-stroked-button type="button" (click)="goBack()">Return to dashboard</button>
+            <a mat-stroked-button [routerLink]="['/agents', selectedAgent()!.id]">Back to agent</a>
             @if (!isNew) {
               <button mat-button type="button" class="danger-button" (click)="delete()">Delete query</button>
             }
@@ -124,4 +140,5 @@
       </mat-card>
     </div>
   </section>
+  }
 </section>

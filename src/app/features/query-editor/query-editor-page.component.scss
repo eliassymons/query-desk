@@ -2,6 +2,11 @@
   display: block;
 }
 
+.missing-agent h1,
+.agent-summary h2 {
+  margin: 0.25rem 0 0.5rem;
+}
+
 .subcopy {
   margin: 0.8rem 0 0;
   max-width: 42rem;
@@ -19,6 +24,17 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.agent-summary {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(244, 232, 225, 0.08);
+}
+
+.agent-summary p,
+.inline-link {
+  color: rgba(245, 236, 231, 0.76);
 }
 
 .full-span {

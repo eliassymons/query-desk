@@ -53,11 +53,12 @@ function isQueryEntry(value: unknown): value is QueryEntry {
   }
 
   const entry = value as Record<string, unknown>;
-  return (
-    typeof entry['id'] === 'string' &&
-    typeof entry['agentName'] === 'string' &&
-    typeof entry['agency'] === 'string' &&
-    typeof entry['projectTitle'] === 'string' &&
+    return (
+      typeof entry['id'] === 'string' &&
+      (entry['agentId'] === undefined || typeof entry['agentId'] === 'string') &&
+      typeof entry['agentName'] === 'string' &&
+      typeof entry['agency'] === 'string' &&
+      typeof entry['projectTitle'] === 'string' &&
     typeof entry['genre'] === 'string' &&
     typeof entry['status'] === 'string' &&
     isQueryStatus(entry['status']) &&

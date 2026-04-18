@@ -1,0 +1,88 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Agent Discovery</p>
+      <h1>Browse agents before you log a submission.</h1>
+      <p class="subcopy">
+        Search, filter, and open a profile before you start a query.
+      </p>
+    </div>
+
+    <a mat-stroked-button routerLink="/">Back to dashboard</a>
+  </header>
+
+  <mat-card class="section-card search-card">
+    <mat-card-content class="filter-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search agents</mat-label>
+        <input
+          matInput
+          [matAutocomplete]="agentAuto"
+          [value]="search()"
+          (input)="setSearch(($any($event.target)).value)"
+          placeholder="Search by name or agency"
+        />
+        <mat-autocomplete #agentAuto="matAutocomplete" autoActiveFirstOption (optionSelected)="setSearch($event.option.value)">
+          @for (agent of autocompleteOptions(); track agent.id) {
+            <mat-option [value]="agent.name">
+              {{ agent.name }} - {{ agent.agency }}
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Genre</mat-label>
+        <mat-select [value]="selectedGenre()" (valueChange)="setGenre($event)">
+          <mat-option value="all">All genres</mat-option>
+          @for (genre of genreOptions().slice(1); track genre) {
+            <mat-option [value]="genre">{{ genre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Location</mat-label>
+        <mat-select [value]="selectedLocation()" (valueChange)="setLocation($event)">
+          <mat-option value="all">All locations</mat-option>
+          @for (location of locationOptions().slice(1); track location) {
+            <mat-option [value]="location">{{ location }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section-card list-shell">
+    <mat-card-content>
+      <mat-list class="agent-list">
+        @for (agent of agents(); track agent.id) {
+          <div matListItem class="agent-row">
+            <div class="row-main">
+              <div class="row-line primary">
+                <span class="agent-name">{{ agent.name }}</span>
+                <span class="row-meta">{{ agent.location }}</span>
+              </div>
+              <div class="row-line">
+                <span>{{ agent.agency }}</span>
+                <span class="row-meta">{{ agent.genres.join(', ') }}</span>
+              </div>
+            </div>
+
+            <div class="row-actions">
+              <a mat-button [routerLink]="['/agents', agent.id]">View profile</a>
+              <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
+                Query this agent
+              </a>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <h2>No agents match these filters.</h2>
+            <p>Try clearing the search or switching genre and location.</p>
+          </div>
+        }
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</section>

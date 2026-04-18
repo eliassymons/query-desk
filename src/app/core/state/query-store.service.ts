@@ -1,5 +1,6 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import {
+  AgentProfile,
   DashboardStats,
   DEFAULT_QUERY_FILTERS,
   QueryEntry,
@@ -80,20 +81,20 @@ export class QueryStoreService {
     this.filters.update((filters) => ({ ...filters, sort }));
   }
 
-  create(value: QueryFormValue): QueryEntry {
+  create(value: QueryFormValue, agent: AgentProfile): QueryEntry {
     const now = new Date().toISOString();
     const created: QueryEntry = {
       id: generateId(),
       createdAt: now,
       updatedAt: now,
-      ...fromQueryFormValue(value)
+      ...fromQueryFormValue(value, agent)
     };
 
     this.entries.update((entries) => [created, ...entries]);
     return created;
   }
 
-  update(id: string, value: QueryFormValue): QueryEntry | undefined {
+  update(id: string, value: QueryFormValue, agent: AgentProfile): QueryEntry | undefined {
     let updatedEntry: QueryEntry | undefined;
 
     this.entries.update((entries) =>
@@ -104,7 +105,7 @@ export class QueryStoreService {
 
         updatedEntry = {
           ...entry,
-          ...fromQueryFormValue(value),
+          ...fromQueryFormValue(value, agent),
           updatedAt: new Date().toISOString()
         };
 
