@@ -11,9 +11,16 @@
 
       <div class="header-actions">
         <a mat-stroked-button routerLink="/agents">Browse agents</a>
-        @if (hasTrackedQuery()) {
+        @if (agentState() === 'submitted') {
           <button mat-flat-button type="button" disabled>Query Submitted</button>
+        } @else if (agentState() === 'planned') {
+          <a mat-stroked-button [routerLink]="['/queries', plannedEntry()?.id]">
+            Saved to query list
+          </a>
         } @else {
+          <button mat-icon-button type="button" class="favorite-action" (click)="saveToQueryList()">
+            <mat-icon fontSet="material-symbols-outlined">bookmark_add</mat-icon>
+          </button>
           <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: selectedAgent.id }">
             Query this agent
           </a>

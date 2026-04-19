@@ -4,11 +4,15 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { AgentCatalogService } from '../../core/data/agent-catalog.service';
 import { QueryStoreService } from '../../core/state/query-store.service';
+import { AgentProfile, QueryEntry } from '../../core/models/query.models';
 
 @Component({
   selector: 'app-agent-browse-page',
@@ -18,9 +22,11 @@ import { QueryStoreService } from '../../core/state/query-store.service';
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
+    MatIconModule,
     MatInputModule,
     MatListModule,
-    MatSelectModule
+    MatSelectModule,
+    MatTooltipModule
   ],
   templateUrl: './agent-browse-page.component.html',
   styleUrl: './agent-browse-page.component.scss',
@@ -29,6 +35,7 @@ import { QueryStoreService } from '../../core/state/query-store.service';
 export class AgentBrowsePageComponent {
   private readonly catalog = inject(AgentCatalogService);
   private readonly store = inject(QueryStoreService);
+  private readonly snackBar = inject(MatSnackBar);
 
   protected readonly search = signal('');
   protected readonly selectedGenre = signal('all');
@@ -75,15 +82,6 @@ export class AgentBrowsePageComponent {
       return matchesSearch && matchesGenre && matchesLocation;
     });
   });
-  protected readonly trackedAgentKeys = computed(
-    () =>
-      new Set(
-        this.store
-          .entries()
-          .flatMap((entry) => [entry.agentId, entry.agentName.trim().toLowerCase()].filter((value): value is string => !!value))
-      )
-  );
-
   protected setSearch(term: string): void {
     this.search.set(term);
   }
@@ -96,8 +94,21 @@ export class AgentBrowsePageComponent {
     this.selectedLocation.set(location);
   }
 
-  protected hasTrackedQuery(agentId: string, agentName: string): boolean {
-    const tracked = this.trackedAgentKeys();
-    return tracked.has(agentId) || tracked.has(agentName.trim().toLowerCase());
+  protected saveToQueryList(agent: AgentProfile): void {
+    this.store.createPlanned(agent);
+    this.snackBar.open(`${agent.name} saved to your query list.`, 'Done', { duration: 2500 });
+  }
+
+  protected agentState(agent: AgentProfile): 'none' | 'planned' | 'submitted' {
+    const entries = this.store.getEntriesForAgent(agent.id, agent.name);
+    if (!entries.length) {
+      return 'none';
+    }
+
+    return entries.some((entry) => entry.status !== 'to-query') ? 'submitted' : 'planned';
+  }
+
+  protected plannedEntry(agent: AgentProfile): QueryEntry | undefined {
+    return this.store.getEntriesForAgent(agent.id, agent.name).find((entry) => entry.status === 'to-query');
   }
 }

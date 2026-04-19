@@ -71,9 +71,26 @@
 
             <div class="row-actions">
               <a mat-button [routerLink]="['/agents', agent.id]">View profile</a>
-              @if (hasTrackedQuery(agent.id, agent.name)) {
+              @if (agentState(agent) === 'submitted') {
                 <button mat-flat-button type="button" disabled>Query Submitted</button>
+              } @else if (agentState(agent) === 'planned') {
+                <a
+                  mat-stroked-button
+                  [routerLink]="['/queries', plannedEntry(agent)?.id]"
+                >
+                  Saved to list
+                </a>
               } @else {
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="favorite-action"
+                  (click)="saveToQueryList(agent)"
+                  aria-label="Save to query list"
+                  matTooltip="Save to query list"
+                >
+                  <mat-icon fontSet="material-symbols-outlined">bookmark_add</mat-icon>
+                </button>
                 <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
                   Query this agent
                 </a>

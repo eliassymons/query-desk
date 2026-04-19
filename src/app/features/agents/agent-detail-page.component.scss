@@ -40,7 +40,12 @@
 .header-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
+}
+
+.favorite-action {
+  color: #a7c1ff;
 }
 
 .sidebar {

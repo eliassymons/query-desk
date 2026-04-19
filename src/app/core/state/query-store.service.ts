@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import {
   AgentProfile,
+  createEmptyQueryFormValue,
   DashboardStats,
   DEFAULT_QUERY_FILTERS,
   QueryEntry,
@@ -73,14 +74,18 @@ export class QueryStoreService {
     return this.entries().find((entry) => entry.id === id);
   }
 
-  hasQueryForAgent(agentId?: string | null, agentName?: string | null): boolean {
+  getEntriesForAgent(agentId?: string | null, agentName?: string | null): QueryEntry[] {
     const normalizedName = agentName?.trim().toLowerCase();
 
-    return this.entries().some(
+    return this.entries().filter(
       (entry) =>
         (!!agentId && entry.agentId === agentId) ||
         (!!normalizedName && entry.agentName.trim().toLowerCase() === normalizedName)
     );
+  }
+
+  hasQueryForAgent(agentId?: string | null, agentName?: string | null): boolean {
+    return this.getEntriesForAgent(agentId, agentName).length > 0;
   }
 
   setStatusFilter(status: QueryFilters['status']): void {
@@ -102,6 +107,31 @@ export class QueryStoreService {
           ...value,
           status: 'queried',
           dateSent: now.slice(0, 10)
+        },
+        agent
+      )
+    };
+
+    this.entries.update((entries) => [created, ...entries]);
+    return created;
+  }
+
+  createPlanned(agent: AgentProfile): QueryEntry {
+    const existing = this.getEntriesForAgent(agent.id, agent.name)[0];
+    if (existing) {
+      return existing;
+    }
+
+    const now = new Date().toISOString();
+    const created: QueryEntry = {
+      id: generateId(),
+      createdAt: now,
+      updatedAt: now,
+      ...fromQueryFormValue(
+        {
+          ...createEmptyQueryFormValue(),
+          genre: agent.genres[0] ?? '',
+          status: 'to-query'
         },
         agent
       )
