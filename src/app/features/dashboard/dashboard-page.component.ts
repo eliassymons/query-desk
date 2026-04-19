@@ -119,14 +119,19 @@ export class DashboardPageComponent {
       case 'full':
       case 'offer':
         return 'Respond';
-      case 'queried':
       case 'to-query':
         return 'Update status';
+      case 'queried':
+        return 'No action needed';
       case 'rejected':
       case 'cnr':
       default:
         return 'View';
     }
+  }
+
+  protected actionDisabled(entry: QueryEntry): boolean {
+    return entry.status === 'queried';
   }
 
   protected statusShare(status: QueryStatus): number {

@@ -73,6 +73,16 @@ export class QueryStoreService {
     return this.entries().find((entry) => entry.id === id);
   }
 
+  hasQueryForAgent(agentId?: string | null, agentName?: string | null): boolean {
+    const normalizedName = agentName?.trim().toLowerCase();
+
+    return this.entries().some(
+      (entry) =>
+        (!!agentId && entry.agentId === agentId) ||
+        (!!normalizedName && entry.agentName.trim().toLowerCase() === normalizedName)
+    );
+  }
+
   setStatusFilter(status: QueryFilters['status']): void {
     this.filters.update((filters) => ({ ...filters, status }));
   }

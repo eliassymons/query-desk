@@ -131,8 +131,7 @@ export class QueryEditorPageComponent {
       !!value.projectTitle.trim() &&
       !!value.genre.trim() &&
       !!value.notes.trim() &&
-      !!value.attachmentName.trim() &&
-      !!value.attachmentDataUrl.trim()
+      !!value.attachmentName.trim()
     );
   });
 
@@ -155,9 +154,11 @@ export class QueryEditorPageComponent {
     }
 
     if (this.isNew) {
-      const created = this.store.create(this.model(), agent);
-      this.snackBar.open('Query added to your tracker.', 'Nice', { duration: 2500 });
-      await this.router.navigate(['/queries', created.id]);
+      this.store.create(this.model(), agent);
+      await this.router.navigate(['/agents'], { replaceUrl: true });
+      queueMicrotask(() => {
+        this.snackBar.open('Your query has been successfully submitted.', 'Done', { duration: 3000 });
+      });
       return;
     }
 
@@ -210,11 +211,9 @@ export class QueryEditorPageComponent {
       return;
     }
 
-    const dataUrl = await readFileAsDataUrl(file);
     this.model.update((value) => ({
       ...value,
-      attachmentName: file.name,
-      attachmentDataUrl: dataUrl
+      attachmentName: file.name
     }));
 
     if (input) {
@@ -225,18 +224,8 @@ export class QueryEditorPageComponent {
   protected clearAttachment(): void {
     this.model.update((value) => ({
       ...value,
-      attachmentName: '',
-      attachmentDataUrl: ''
+      attachmentName: ''
     }));
-  }
-
-  protected openAttachment(): void {
-    const attachment = this.model().attachmentDataUrl;
-    if (!attachment || typeof window === 'undefined') {
-      return;
-    }
-
-    window.open(attachment, '_blank', 'noopener');
   }
 
   protected statusLabel(status: QueryEntry['status']): string {
@@ -267,13 +256,4 @@ export class QueryEditorPageComponent {
 
 function todayAsIsoDate(): string {
   return new Date().toISOString().slice(0, 10);
-}
-
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
 }

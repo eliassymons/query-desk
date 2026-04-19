@@ -4,6 +4,7 @@ import { AgentBrowsePageComponent } from './features/agents/agent-browse-page.co
 import { AgentDetailPageComponent } from './features/agents/agent-detail-page.component';
 import { DashboardPageComponent } from './features/dashboard/dashboard-page.component';
 import { QueryEditorPageComponent } from './features/query-editor/query-editor-page.component';
+import { queryCreationGuard } from './core/guards/query-creation.guard';
 
 export const routes: Routes = [
   {
@@ -29,6 +30,7 @@ export const routes: Routes = [
   {
     path: 'queries/new',
     component: QueryEditorPageComponent,
+    canActivate: [queryCreationGuard],
     title: 'New Query'
   },
   {

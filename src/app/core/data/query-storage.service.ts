@@ -73,8 +73,7 @@ function isQueryEntry(value: unknown): value is QueryEntry {
     (entry['dateSent'] === undefined || typeof entry['dateSent'] === 'string') &&
     (entry['responseDate'] === undefined || typeof entry['responseDate'] === 'string') &&
     (entry['website'] === undefined || typeof entry['website'] === 'string') &&
-    (entry['attachmentName'] === undefined || typeof entry['attachmentName'] === 'string') &&
-    (entry['attachmentDataUrl'] === undefined || typeof entry['attachmentDataUrl'] === 'string')
+    (entry['attachmentName'] === undefined || typeof entry['attachmentName'] === 'string')
   );
 }
 
