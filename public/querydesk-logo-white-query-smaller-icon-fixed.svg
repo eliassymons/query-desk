@@ -1,0 +1,30 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="320" fill="transparent"/>
+
+  <g transform="translate(78,88) scale(0.56)">
+    <path d="M50 20H170L230 80V240C230 251.046 221.046 260 210 260H50C38.9543 260 30 251.046 30 240V40C30 28.9543 38.9543 20 50 20Z"
+          stroke="#3B82F6" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <path d="M170 20V80H230"
+          stroke="#3B82F6" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <path d="M75 110H175"
+          stroke="#3B82F6" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M75 145H175"
+          stroke="#3B82F6" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M75 180H135"
+          stroke="#3B82F6" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M105 185L150 225L250 125"
+          stroke="#3B82F6"
+          stroke-width="18"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+  </g>
+
+  <text x="245" y="206"
+        font-family="Inter, Arial, Helvetica, sans-serif"
+        font-size="120"
+        font-weight="700"
+        letter-spacing="-2">
+    <tspan fill="#FFFFFF">Query</tspan><tspan fill="#3B82F6">Desk</tspan>
+  </text>
+</svg>

@@ -31,34 +31,10 @@
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-  color: #3b82f6;
-  font-family: "Arial Black", "Segoe UI", sans-serif;
-  font-weight: 900;
-  font-size: 1.3rem;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.brand-copy .name {
-  color: #ffffff;
-}
-.brand-copy .name .accent {
-  color: #3b82f6;
-}
-
-.brand-copy span {
-  color: rgba(248, 240, 236, 0.72);
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 3.5rem;
 }
 
 .toolbar-spacer {
@@ -107,6 +83,7 @@
   font-size: 1.15rem;
   width: 1.15rem;
   height: 1.15rem;
+  margin-right: 0.4rem;
 }
 
 .app-content {
