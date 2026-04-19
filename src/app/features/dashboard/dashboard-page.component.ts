@@ -115,14 +115,13 @@ export class DashboardPageComponent {
 
   protected actionLabel(entry: QueryEntry): string {
     switch (entry.status) {
+      case 'to-query':
+        return 'Query Agent';
       case 'partial':
       case 'full':
       case 'offer':
         return 'Respond';
-      case 'to-query':
-        return 'Update status';
       case 'queried':
-        return 'No action needed';
       case 'rejected':
       case 'cnr':
       default:
@@ -130,8 +129,20 @@ export class DashboardPageComponent {
     }
   }
 
-  protected actionDisabled(entry: QueryEntry): boolean {
-    return entry.status === 'queried';
+  protected actionLink(entry: QueryEntry): string[] {
+    switch (entry.status) {
+      case 'to-query':
+        return ['/queries', entry.id];
+      case 'partial':
+      case 'full':
+      case 'offer':
+        return ['/queries', entry.id, 'response'];
+      case 'queried':
+      case 'rejected':
+      case 'cnr':
+      default:
+        return ['/queries', entry.id, 'view'];
+    }
   }
 
   protected statusShare(status: QueryStatus): number {

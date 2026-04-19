@@ -8,15 +8,21 @@
           Browse the agent list, open a profile, and use “Query this agent” to create a tracked submission.
         </p>
         <div class="header-actions">
-          <a mat-flat-button routerLink="/agents">Browse agents</a>
-          <a mat-stroked-button routerLink="/">Return to dashboard</a>
+          <a mat-flat-button routerLink="/agents">
+            <mat-icon fontSet="material-symbols-outlined">contacts_product</mat-icon>
+            <span>Browse agents</span>
+          </a>
+          <a mat-stroked-button routerLink="/">
+            <mat-icon fontSet="material-symbols-outlined">dashboard</mat-icon>
+            <span>Return to dashboard</span>
+          </a>
         </div>
       </mat-card-content>
     </mat-card>
   } @else {
   <header class="page-header">
     <div>
-      <p class="eyebrow">{{ isNew ? 'Create Query' : 'Edit Submission' }}</p>
+      <p class="eyebrow">{{ isSubmissionFlow() ? 'Submit Query' : 'Edit Submission' }}</p>
       <h1>{{ pageTitle() }}</h1>
       <p class="subcopy">
         Capture the essentials, keep notes close by, and update the submission as the process moves.
@@ -24,9 +30,15 @@
     </div>
 
     <div class="header-actions">
-      <button mat-stroked-button type="button" (click)="goBack()">Back</button>
+      <button mat-stroked-button type="button" (click)="goBack()">
+        <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+        <span>Back</span>
+      </button>
       <button mat-flat-button type="button" [disabled]="!canSubmit()" (click)="save()">
-        {{ primaryActionLabel() }}
+        <mat-icon fontSet="material-symbols-outlined">
+          {{ isSubmissionFlow() ? 'send' : 'save' }}
+        </mat-icon>
+        <span>{{ primaryActionLabel() }}</span>
       </button>
     </div>
   </header>
@@ -66,7 +78,7 @@
             }
           </mat-form-field>
 
-          @if (!isNew) {
+          @if (!isSubmissionFlow()) {
             <mat-form-field appearance="outline">
               <mat-label>Status</mat-label>
               <mat-select [formField]="queryForm.status">
@@ -105,7 +117,7 @@
             </div>
           </div>
 
-          @if (!isNew) {
+          @if (!isSubmissionFlow()) {
             <mat-form-field appearance="outline">
               <mat-label>Response date</mat-label>
               <input matInput type="date" [formField]="queryForm.responseDate" />
@@ -132,9 +144,9 @@
     </mat-card>
 
     <div class="side-column">
-      <mat-card class="section-card meta-card">
-        <mat-card-content>
-          @if (!isNew) {
+        <mat-card class="section-card meta-card">
+          <mat-card-content>
+          @if (!isSubmissionFlow()) {
             <p class="eyebrow">Current Status</p>
             <span class="status-chip" [ngClass]="model().status">{{ statusLabel(model().status) }}</span>
           }

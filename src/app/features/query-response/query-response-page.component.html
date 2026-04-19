@@ -1,0 +1,88 @@
+<section class="page-shell">
+  @if (entry(); as query) {
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">{{ query.agency }}</p>
+        <h1>{{ query.agentName }}</h1>
+        <p class="subcopy">
+          {{ statusLabel(query.status) }} · {{ query.projectTitle }}
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button mat-stroked-button type="button" (click)="goBack()">
+          <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+          <span>Back</span>
+        </button>
+        <a mat-flat-button [href]="replyHref()">
+          <mat-icon fontSet="material-symbols-outlined">reply</mat-icon>
+          <span>Reply to message</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="detail-grid">
+      <mat-card class="section-card">
+        <mat-card-content>
+          <p class="eyebrow">Agent Response</p>
+          <div class="response-header">
+            <div>
+              <span class="meta-label">From</span>
+              <strong>{{ query.agentName }}{{ agent() ? ' via ' + query.agency : '' }}</strong>
+            </div>
+            <div>
+              <span class="meta-label">Received</span>
+              <strong>{{ query.responseDate ? (query.responseDate | date: 'MMM d, y') : 'Recently received' }}</strong>
+            </div>
+          </div>
+
+          <div class="message-block">{{ responseBody }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="side-column">
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Query Snapshot</p>
+            <div class="snapshot-grid">
+              <div>
+                <span class="meta-label">Project</span>
+                <strong>{{ query.projectTitle }}</strong>
+              </div>
+              <div>
+                <span class="meta-label">Status</span>
+                <span class="status-chip" [ngClass]="query.status">{{ statusLabel(query.status) }}</span>
+              </div>
+              <div>
+                <span class="meta-label">Attachment</span>
+                <strong>{{ query.attachmentName || 'No attachment saved' }}</strong>
+              </div>
+              <div>
+                <span class="meta-label">Sent</span>
+                <strong>{{ query.dateSent ? (query.dateSent | date: 'MMM d, y') : 'Not sent yet' }}</strong>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Next Step</p>
+            <p class="muted">
+              Use the reply action to respond to this request, then return to the query editor if you want to update your notes or status.
+            </p>
+            <a mat-stroked-button [routerLink]="['/queries', query.id]">Open query editor</a>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+  } @else {
+    <mat-card class="section-card">
+      <mat-card-content>
+        <h2>Response not found</h2>
+        <p>The response you tried to open is no longer available.</p>
+        <a mat-flat-button routerLink="/">Return to dashboard</a>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

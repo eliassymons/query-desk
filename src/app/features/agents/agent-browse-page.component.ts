@@ -111,4 +111,8 @@ export class AgentBrowsePageComponent {
   protected plannedEntry(agent: AgentProfile): QueryEntry | undefined {
     return this.store.getEntriesForAgent(agent.id, agent.name).find((entry) => entry.status === 'to-query');
   }
+
+  protected submittedEntry(agent: AgentProfile): QueryEntry | undefined {
+    return this.store.getEntriesForAgent(agent.id, agent.name).find((entry) => entry.status !== 'to-query');
+  }
 }

@@ -81,6 +81,11 @@
   gap: 0.75rem;
 }
 
+.header-actions .mat-icon,
+.stacked-actions .mat-icon {
+  margin-right: 0.35rem;
+}
+
 .stacked-actions {
   flex-direction: column;
 }

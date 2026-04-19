@@ -8,7 +8,10 @@
       </p>
     </div>
 
-    <a mat-stroked-button routerLink="/">Back to dashboard</a>
+    <a mat-stroked-button routerLink="/">
+      <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+      <span>Back to dashboard</span>
+    </a>
   </header>
 
   <mat-card class="section-card search-card">
@@ -70,31 +73,39 @@
             </div>
 
             <div class="row-actions">
-              <a mat-button [routerLink]="['/agents', agent.id]">View profile</a>
+              <a mat-button class="profile-action" [routerLink]="['/agents', agent.id]">
+                <mat-icon fontSet="material-symbols-outlined">person_search</mat-icon>
+                <span>View profile</span>
+              </a>
               @if (agentState(agent) === 'submitted') {
-                <button mat-flat-button type="button" disabled>Query Submitted</button>
+                <a mat-button class="review-action" [routerLink]="['/queries', submittedEntry(agent)?.id, 'view']">
+                  <mat-icon fontSet="material-symbols-outlined">visibility</mat-icon>
+                  <span>View Query</span>
+                </a>
               } @else if (agentState(agent) === 'planned') {
-                <a
-                  mat-stroked-button
-                  [routerLink]="['/queries', plannedEntry(agent)?.id]"
-                >
-                  Saved to list
+                <a mat-stroked-button class="primary-action planned-action" [routerLink]="['/queries', plannedEntry(agent)?.id]">
+                  <mat-icon fontSet="material-symbols-outlined">bookmark</mat-icon>
+                  <span>Saved to list</span>
                 </a>
               } @else {
-                <button
-                  mat-icon-button
-                  type="button"
-                  class="favorite-action"
-                  (click)="saveToQueryList(agent)"
-                  aria-label="Save to query list"
-                  matTooltip="Save to query list"
-                >
-                  <mat-icon fontSet="material-symbols-outlined">bookmark_add</mat-icon>
-                </button>
-                <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
-                  Query this agent
+                <a mat-flat-button class="primary-action submit-action" [routerLink]="['/queries/new']" [queryParams]="{ agentId: agent.id }">
+                  <mat-icon fontSet="material-symbols-outlined">send</mat-icon>
+                  <span>Query this agent</span>
                 </a>
               }
+
+              <button
+                mat-icon-button
+                type="button"
+                class="favorite-action"
+                [disabled]="agentState(agent) !== 'none'"
+                (click)="saveToQueryList(agent)"
+                aria-label="Save to query list"
+              >
+                <mat-icon fontSet="material-symbols-outlined">
+                  {{ agentState(agent) === 'none' ? 'bookmark_add' : 'bookmark_added' }}
+                </mat-icon>
+              </button>
             </div>
           </div>
         } @empty {

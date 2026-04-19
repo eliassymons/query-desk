@@ -10,19 +10,27 @@
       </div>
 
       <div class="header-actions">
-        <a mat-stroked-button routerLink="/agents">Browse agents</a>
+        <a mat-stroked-button routerLink="/agents">
+          <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+          <span>Browse agents</span>
+        </a>
         @if (agentState() === 'submitted') {
-          <button mat-flat-button type="button" disabled>Query Submitted</button>
+          <a mat-flat-button [routerLink]="['/queries', submittedEntry()?.id, 'view']">
+            <mat-icon fontSet="material-symbols-outlined">visibility</mat-icon>
+            <span>View Query</span>
+          </a>
         } @else if (agentState() === 'planned') {
           <a mat-stroked-button [routerLink]="['/queries', plannedEntry()?.id]">
-            Saved to query list
+            <mat-icon fontSet="material-symbols-outlined">bookmark</mat-icon>
+            <span>Saved to query list</span>
           </a>
         } @else {
           <button mat-icon-button type="button" class="favorite-action" (click)="saveToQueryList()">
             <mat-icon fontSet="material-symbols-outlined">bookmark_add</mat-icon>
           </button>
           <a mat-flat-button [routerLink]="['/queries/new']" [queryParams]="{ agentId: selectedAgent.id }">
-            Query this agent
+            <mat-icon fontSet="material-symbols-outlined">send</mat-icon>
+            <span>Query this agent</span>
           </a>
         }
       </div>

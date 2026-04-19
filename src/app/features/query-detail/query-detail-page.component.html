@@ -1,0 +1,93 @@
+<section class="page-shell">
+  @if (entry(); as query) {
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">{{ query.agency }}</p>
+        <h1>{{ query.projectTitle }}</h1>
+        <p class="subcopy">
+          {{ query.agentName }} · {{ query.genre || 'Genre not set' }}
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button mat-stroked-button type="button" (click)="goBack()">
+          <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+          <span>Back</span>
+        </button>
+        <a mat-flat-button [routerLink]="['/queries', query.id]">
+          <mat-icon fontSet="material-symbols-outlined">edit_square</mat-icon>
+          <span>Edit query</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="detail-grid">
+      <mat-card class="section-card">
+        <mat-card-content>
+          <p class="eyebrow">Query Overview</p>
+          <div class="overview-grid">
+            <div>
+              <span class="meta-label">Status</span>
+              <span class="status-chip" [ngClass]="query.status">{{ statusLabel(query.status) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Date sent</span>
+              <strong>{{ query.dateSent ? (query.dateSent | date: 'MMM d, y') : 'Not sent yet' }}</strong>
+            </div>
+            <div>
+              <span class="meta-label">Response date</span>
+              <strong>{{ query.responseDate ? (query.responseDate | date: 'MMM d, y') : 'No response logged' }}</strong>
+            </div>
+            <div>
+              <span class="meta-label">Attachment</span>
+              <strong>{{ query.attachmentName || 'No attachment saved' }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2>Query letter</h2>
+            <div class="letter-block">{{ query.notes || 'No query letter saved yet.' }}</div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="side-column">
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Agent Snapshot</p>
+            <h2>{{ query.agentName }}</h2>
+            <p class="muted">{{ query.agency }}</p>
+            @if (agent(); as profile) {
+              <p class="muted">{{ profile.location }}</p>
+              <p>{{ profile.submissionNotes }}</p>
+            }
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="section-card">
+          <mat-card-content>
+            <p class="eyebrow">Metadata</p>
+            <dl>
+              <div>
+                <dt>Created</dt>
+                <dd>{{ query.createdAt | date: 'MMM d, y, h:mm a' }}</dd>
+              </div>
+              <div>
+                <dt>Updated</dt>
+                <dd>{{ query.updatedAt | date: 'MMM d, y, h:mm a' }}</dd>
+              </div>
+            </dl>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+  } @else {
+    <mat-card class="section-card">
+      <mat-card-content>
+        <h2>Query not found</h2>
+        <p>The query you tried to open is no longer in your tracker.</p>
+        <a mat-flat-button routerLink="/">Return to dashboard</a>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

@@ -108,15 +108,7 @@
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef></th>
                 <td mat-cell *matCellDef="let entry" class="actions-cell">
-                  @if (actionDisabled(entry)) {
-                    <button mat-button type="button" disabled class="pipeline-action muted-action">
-                      {{ actionLabel(entry) }}
-                    </button>
-                  } @else {
-                    <a mat-button class="pipeline-action" [routerLink]="['/queries', entry.id]">{{
-                      actionLabel(entry)
-                    }}</a>
-                  }
+                  <a mat-button class="pipeline-action" [routerLink]="actionLink(entry)">{{ actionLabel(entry) }}</a>
                 </td>
               </ng-container>
 

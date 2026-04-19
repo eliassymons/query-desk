@@ -40,6 +40,9 @@ export class AgentDetailPageComponent {
   protected readonly plannedEntry = computed<QueryEntry | undefined>(() =>
     this.existingQueries().find((entry) => entry.status === 'to-query')
   );
+  protected readonly submittedEntry = computed<QueryEntry | undefined>(() =>
+    this.existingQueries().find((entry) => entry.status !== 'to-query')
+  );
 
   protected saveToQueryList(): void {
     if (!this.agent) {

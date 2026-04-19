@@ -78,8 +78,45 @@
   justify-content: flex-end;
 }
 
+.row-actions .mat-icon {
+  margin-right: 0.35rem;
+}
+
+.page-header .mat-icon {
+  margin-right: 0.35rem;
+}
+
+.profile-action {
+  margin-right: 0.25rem;
+}
+
+.primary-action {
+  min-width: 11rem;
+  justify-content: center;
+}
+
+.review-action {
+  min-width: 11rem;
+  justify-content: center;
+}
+
+.submit-action {
+  background: #a7c1ff;
+  color: #10213f;
+}
+
+.planned-action {
+  border-color: rgba(167, 193, 255, 0.28);
+  color: #d8e6ff;
+}
+
 .favorite-action {
   color: #a7c1ff;
+  margin-left: 0.1rem;
+}
+
+.favorite-action[disabled] {
+  color: rgba(167, 193, 255, 0.38);
 }
 
 .empty-state {

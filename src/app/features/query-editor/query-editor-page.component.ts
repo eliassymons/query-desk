@@ -111,17 +111,20 @@ export class QueryEditorPageComponent {
     pattern(path.responseDate, /^$|^\d{4}-\d{2}-\d{2}$/, { message: 'Use a valid date.' });
   });
   protected readonly metadata = computed(() => this.existingEntry());
+  protected readonly isSubmissionFlow = computed(
+    () => this.isNew || this.existingEntry()?.status === 'to-query'
+  );
   protected readonly pageTitle = computed(() =>
-    this.isNew ? 'Start query' : `Edit ${this.existingEntry()?.agentName ?? 'query'}`
+    this.isSubmissionFlow() ? 'Query agent' : `Edit ${this.existingEntry()?.agentName ?? 'query'}`
   );
   protected readonly attachmentName = computed(() => this.model().attachmentName);
-  protected readonly primaryActionLabel = computed(() => (this.isNew ? 'Submit Query' : 'Save Query'));
+  protected readonly primaryActionLabel = computed(() => (this.isSubmissionFlow() ? 'Submit Query' : 'Save Query'));
   protected readonly canSubmit = computed(() => {
     if (!this.selectedAgent()) {
       return false;
     }
 
-    if (!this.isNew) {
+    if (!this.isSubmissionFlow()) {
       return true;
     }
 
@@ -138,7 +141,7 @@ export class QueryEditorPageComponent {
   protected async save(): Promise<void> {
     this.submitAttempted.set(true);
 
-    if (this.queryForm().invalid() || (this.isNew && !this.canSubmit())) {
+    if (this.queryForm().invalid() || (this.isSubmissionFlow() && !this.canSubmit())) {
       this.snackBar.open('Add the required details before saving.', 'Dismiss', {
         duration: 3000
       });
@@ -163,6 +166,23 @@ export class QueryEditorPageComponent {
     }
 
     if (!this.queryId) {
+      return;
+    }
+
+    if (this.isSubmissionFlow()) {
+      this.store.update(
+        this.queryId,
+        {
+          ...this.model(),
+          status: 'queried',
+          dateSent: todayAsIsoDate()
+        },
+        agent
+      );
+      await this.router.navigate(['/agents'], { replaceUrl: true });
+      queueMicrotask(() => {
+        this.snackBar.open('Your query has been successfully submitted.', 'Done', { duration: 3000 });
+      });
       return;
     }
 
