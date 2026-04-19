@@ -58,30 +58,35 @@ export class DashboardPageComponent {
         label: 'Total Queries',
         value: stats.total,
         tone: 'warm',
+        icon: 'stacked_email',
         note: `${stats.active} still in motion`
       },
       {
         label: 'Active',
         value: stats.active,
         tone: 'cool',
+        icon: 'radio_button_checked',
         note: stats.total ? `${Math.round((stats.active / stats.total) * 100)}% of list` : 'No activity yet'
       },
       {
         label: 'Requests',
         value: stats.requests,
         tone: 'success',
+        icon: 'mark_email_read',
         note: stats.requests ? 'Material requested' : 'No requests yet'
       },
       {
         label: 'Rejections',
         value: stats.rejections,
         tone: 'danger',
+        icon: 'cancel',
         note: stats.rejections ? 'Closed responses logged' : 'No passes recorded'
       },
       {
         label: 'Offers',
         value: stats.offers,
         tone: 'accent',
+        icon: 'celebration',
         note: stats.offers ? 'Momentum worth celebrating' : 'Offer-ready pipeline'
       }
     ];

@@ -9,6 +9,7 @@
 
 .hero-copy {
   max-width: 38rem;
+  min-width: 0;
 }
 
 .hero-copy h1 {
@@ -26,6 +27,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.15rem;
+  min-width: 0;
 }
 
 .hero-primary-action {
@@ -105,53 +107,106 @@
 
 .summary-card {
   overflow: hidden;
+  position: relative;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 45%);
+  pointer-events: none;
 }
 
 .summary-card mat-card-content {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.65rem;
+  min-height: 9.75rem;
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
 }
 
 .summary-kicker {
-  inline-size: 0.8rem;
-  block-size: 0.8rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-kicker .mat-icon {
+  font-size: 1.3rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
 .summary-card p {
   margin: 0;
-  color: rgba(252, 242, 235, 0.72);
+  color: rgba(252, 242, 235, 0.82);
 }
 
 .summary-card small {
-  color: rgba(252, 242, 235, 0.62);
+  color: rgba(252, 242, 235, 0.56);
+  max-width: 14ch;
+  line-height: 1.35;
+}
+
+.summary-card .type-stat {
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  line-height: 0.92;
+  margin-top: 0.1rem;
 }
 
 .summary-card.warm {
-  background: linear-gradient(180deg, rgba(204, 125, 76, 0.18), rgba(28, 21, 24, 0.94));
+  background: linear-gradient(180deg, rgba(204, 125, 76, 0.26), rgba(28, 21, 24, 0.94));
 }
 
 .summary-card.cool {
-  background: linear-gradient(180deg, rgba(93, 124, 189, 0.18), rgba(28, 21, 24, 0.94));
+  background: linear-gradient(180deg, rgba(93, 124, 189, 0.26), rgba(28, 21, 24, 0.94));
 }
 
 .summary-card.success {
-  background: linear-gradient(180deg, rgba(67, 162, 122, 0.18), rgba(28, 21, 24, 0.94));
+  background: linear-gradient(180deg, rgba(67, 162, 122, 0.26), rgba(28, 21, 24, 0.94));
 }
 
 .summary-card.danger {
-  background: linear-gradient(180deg, rgba(178, 84, 95, 0.18), rgba(28, 21, 24, 0.94));
+  background: linear-gradient(180deg, rgba(178, 84, 95, 0.26), rgba(28, 21, 24, 0.94));
 }
 
 .summary-card.accent {
-  background: linear-gradient(180deg, rgba(210, 129, 72, 0.22), rgba(28, 21, 24, 0.94));
+  background: linear-gradient(180deg, rgba(210, 129, 72, 0.3), rgba(28, 21, 24, 0.94));
+}
+
+.summary-card.warm .summary-kicker {
+  color: #f5c793;
+}
+
+.summary-card.cool .summary-kicker {
+  color: #b7ccff;
+}
+
+.summary-card.success .summary-kicker {
+  color: #9be2bf;
+}
+
+.summary-card.danger .summary-kicker {
+  color: #f4afb5;
+}
+
+.summary-card.accent .summary-kicker {
+  color: #ffc893;
 }
 
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 0.9fr);
   gap: 1rem;
+}
+
+.content-grid > * {
+  min-width: 0;
 }
 
 .table-header {
@@ -165,6 +220,7 @@
 .table-heading {
   display: grid;
   gap: 0.05rem;
+  min-width: 0;
 }
 
 .table-heading h2,
@@ -177,6 +233,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .filters mat-form-field {
@@ -186,11 +243,14 @@
 
 .table-wrap {
   overflow-x: auto;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
 }
 
 .query-table {
   width: 100%;
   background: transparent;
+  min-width: 0;
 }
 
 .agent-cell,
@@ -206,6 +266,7 @@
 
 .pipeline-action {
   min-width: 0;
+  white-space: nowrap;
 }
 
 .empty-state {
@@ -255,6 +316,10 @@
 }
 
 @media (max-width: 720px) {
+  .hero-copy h1 {
+    max-width: 12ch;
+  }
+
   .summary-grid {
     grid-template-columns: 1fr;
   }
@@ -270,12 +335,35 @@
   }
 
   .filters mat-form-field {
-    flex: 1 1 11rem;
+    flex: 1 1 10rem;
     max-width: none;
+    min-width: 0;
   }
 
-  .query-table .mat-column-dateSent,
-  .query-table .mat-column-genre {
-    display: none;
+  .query-table th,
+  .query-table td {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-primary-action {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-wrap {
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .pipeline-action {
+    padding-inline: 0;
+  }
+
+  .status-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    display: grid;
+    align-items: center;
   }
 }

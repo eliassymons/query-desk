@@ -1,4 +1,4 @@
-<section class="page-shell">
+<section class="page-shell" animate.enter="route-enter">
   <header class="page-header hero">
     <div class="hero-copy">
       <h1 class="type-display">All your submissions in one place.</h1>
@@ -19,8 +19,12 @@
     @for (card of summaryCards(); track trackCard($index, card)) {
       <mat-card class="section-card summary-card" [ngClass]="card.tone">
         <mat-card-content>
-          <span class="summary-kicker"></span>
-          <p class="type-ui-label">{{ card.label }}</p>
+          <div class="summary-header">
+            <span class="summary-kicker">
+              <mat-icon fontSet="material-symbols-outlined">{{ card.icon }}</mat-icon>
+            </span>
+            <p class="type-ui-label">{{ card.label }}</p>
+          </div>
           <strong class="type-stat">{{ card.value }}</strong>
           <small class="type-stat-subtle">{{ card.note }}</small>
         </mat-card-content>
